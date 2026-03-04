@@ -1,0 +1,187 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://aframe.io/releases/1.4.1/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-aframe.prod.js"></script>
+    <script src="portal.js"></script>
+    <script src="libros.js"></script>
+    
+    <style>
+      body { margin: 0; overflow: hidden; }
+      .ui-button {
+        position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+        z-index: 1000; padding: 15px 30px; background: #ff4757; color: white;
+        border: none; border-radius: 50px; cursor: pointer; font-weight: bold;
+        font-family: sans-serif; display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #1a1a1a; z-index: 2000; display: flex; flex-direction: column;
+       justify-content: center; align-items: center; color: white; font-family: sans-serif; text-align: center; transition: opacity 0.8s ease; opacity: 1;">
+    
+    <img src="./assets/portada.jpg" style="width: 80%; max-width: 400px; margin-bottom: 30px; border-radius: 20px;">
+
+    <button id="start-btn" style= "opacity: 0; transition: opacity 1s ease; padding: 15px 40px; font-size: 18px; cursor: pointer; background: #ff4757; color: white; border: none; border-radius: 50px; font-weight: bold;">
+        ¡COMENZAR!
+    </button>
+
+    <audio id="click-sound" src="assets/sonidos/gota final.mp3" preload="auto"></audio>
+</div>
+
+
+
+    <a-scene 
+    
+      mindar-image="imageTargetSrc: markers/ZENU.mind; autoStart:false; maxTrack: 1;"filterMinCF: 0.0001; filterBeta: 0.001;
+      renderer="colorManagement: true, physicallyCorrectLights" 
+      vr-mode-ui="enabled: false"
+      timeout="1500">
+       
+      
+      
+
+      <a-assets timeout="1000">
+
+        <video id="vid0" src="assets/Zazipa_web.mp4" loop="true" crossorigin="anonymous"  muted playsinline webkit-playsinline preload="auto"></video>
+        <video id="vid2" src="assets/ERETAMA.mp4" loop="true" crossorigin="anonymous"  muted playsinline webkit-playsinline preload="auto"></video>
+        <video id="vid3" src="assets/Imura_web.mp4" loop="true" crossorigin="anonymous" muted playsinline muted playsinline webkit-playsinline preload="auto" ></video>
+        <video id="vid4" src="assets/Full_web.mp4" loop="true" crossorigin="anonymous"  muted playsinline webkit-playsinline preload="auto" ></video>
+        <video id="vid6" src="assets/MAPA_f.mp4" loop="true" crossorigin="anonymous"  muted playsinline webkit-playsinline preload="auto" ></video>
+        <video id="vid5" src="assets/FARAQUIEL_web.mp4" loop="true" crossorigin="anonymous"  muted playsinline webkit-playsinline preload="metadata"></video>
+        <img  id="logo" src="assets/logo.png">   
+        <img id="base" src="assets/faraquiel/FONDO.png">
+            <img id="marco" src="assets/faraquiel/MARCO.png">
+            <img  id="Corona" src="assets/faraquiel/cabeza/CORONA.png">
+            <img  id="ojo" src="assets/faraquiel/cabeza/OJO.png">
+            <img  id="dientes_s" src="assets/faraquiel/cabeza/DIENTES_S.png">
+            <img  id="dientes_i" src="assets/faraquiel/cabeza/DIENTES_I.png">
+            <img  id="quijada" src="assets/faraquiel/cabeza/QUIJADA.png">
+            <img  id="cuerpo" src="assets/faraquiel/CUERPO.png">
+            <img  id="pata_D" src="assets/faraquiel/PATA DELANTERA.png">
+            <img  id="pata_T" src="assets/faraquiel/PATA TRASERA.png">
+            <img  id="personajes" src="assets/faraquiel/PERSONAJES_KR.png">
+            <img  id="lg" src="assets/faraquiel/logo2.png">
+             
+      </a-assets>
+
+      
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+      <a-entity light="type: ambient; intensity: 1"></a-entity>
+
+      <a-entity id="ZAP" mindar-image-target="targetIndex: 0">
+        <a-video src="#vid0" width="1.2" height="2" position="0 0 0"></a-video>
+      </a-entity>
+
+      <a-entity id="ERE" mindar-image-target="targetIndex: 2">
+        <a-video src="#vid2" width="1.2" height="2" position="0 0 0"></a-video>
+      </a-entity>
+
+      <a-entity id="IMU" mindar-image-target="targetIndex: 3">
+        <a-video src="#vid3" width="1.2" height="2" position="0 0 0"></a-video>
+      </a-entity>
+
+       <a-entity id="TAY" mindar-image-target="targetIndex: 4">
+        <a-video src="#vid4" width="1.3" height="2" position="0 0 0"></a-video>
+      </a-entity>
+
+      <a-entity id="MAP" mindar-image-target="targetIndex: 5">
+        <a-video src="#vid6" width="1.2" height="2" position="0 0 0"></a-video>
+      </a-entity>
+ 
+     <a-entity mindar-image-target="targetIndex: 1">
+    
+    <a-video id="video-intro" src="#vid5" position="0 0 0" width="1" height="1.5" visible="true"></a-video>
+
+    <a-entity id="contenedor-PORTAL" visible="false"></a-entity>
+
+</a-entity>
+    </a-scene>
+   
+    <button id="btn-portal" class="ui-button"></button>
+   <style>
+    
+  #btn-portal {
+    display: none; 
+    opacity: 0; 
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.5);
+    width: 80px; 
+    height: 80px;
+    background: url("assets/BOTON.png") no-repeat center center;
+    background-size: contain;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+  }
+
+  /* Esta clase hace que aparezca y rebote */
+  .aparecer-y-rebotar {
+    animation: 
+        fadeIn 1.5s forwards, 
+        bounceEffect 0.8s ease-in-out 1.2s infinite alternate;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateX(-50%) scale(1); }
+  }
+
+  @keyframes bounceEffect {
+    from { transform: translateX(-50%) scale(1); }
+    to { transform: translateX(-50%) scale(1.1); }
+  }
+</style>
+
+   
+   
+   <script>
+     window.onload = () => {
+    // Referencias
+    const btnComenzar = document.querySelector("#start-btn");
+    const overlay = document.querySelector("#overlay");
+    const clickSound = document.querySelector("#click-sound");
+
+    // Esperamos 1.5 segundos para estar seguros de que A-Frame ya soltó el timeout
+    setTimeout(() => {
+        if (btnComenzar) {
+            btnComenzar.style.opacity = "1"; // Aquí ocurre la magia de la animación
+            console.log("Botón visible con opacidad");
+        }
+    }, 2000);
+   
+
+    // ... (Tus referencias y el click del botón igual)
+if (btnComenzar) {
+    btnComenzar.addEventListener("click", () => {
+        console.log("Iniciando...");
+
+        // 1. Quitar pantalla y sonar click (Tus líneas 179-181)
+        if (overlay) overlay.style.display = "none";
+        if (clickSound) clickSound.play().catch(() => {});
+
+        // 2. ACTIVAR VIDEOS (Tus líneas 183-187)
+        document.querySelectorAll("video").forEach(v => {
+            v.muted = false;
+            v.play().then(() => v.pause()); 
+        });
+
+        // 3. LA LÍNEA QUE TE FALTA PARA QUE EL BOTÓN MANDE:
+        const sceneEl = document.querySelector("a-scene");
+        if (sceneEl && sceneEl.systems["mindar-image-system"]) {
+            sceneEl.systems["mindar-image-system"].start(); // Esto arranca la AR
+        }
+    });
+}
+
+};
+
+</script>
+
+
+ 
+
+</body>
+</html>
